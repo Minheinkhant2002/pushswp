@@ -1,0 +1,56 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 15:14:02 by mikhant           #+#    #+#             */
+/*   Updated: 2026/12/02 20:56:27 by mikhant          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <unistd.h>
+# include <stdlib.h>
+# include <limit.h>
+
+typedef enum e_op
+{
+	op_sa,	op_sb,	op_ss,
+	op_pa,	op_pb,
+	op_ra,	op_rb,	op_rr,
+	op_rra,	op_rrb,	op_rrr,
+	op_count
+}	t_op;
+
+typedef struct s_stack
+{
+	int		*data;
+	int		size;
+	long	*ops;
+}	t_stack;
+
+void	sa(t_stack *a);
+void	sb(t_stack *b);
+void	ss(t_stack *a, t_stack *b);
+
+void	pa(t_stack *a, t_stack *b);
+void	pb(t_stack *a, t_stack *b);
+
+void	ra(t_stack *a);
+void	rb(t_stack *b);
+void	rr(t_stack *a, t_stack *b);
+
+void	rra(t_stack *a);
+void	rrb(t_stack *b);
+void	rrr(t_stack *a, t_stack *b);
+
+void	print_op(t_stack *s, t_op op, const char *name, int len);
+int		is_valid_int(const char *s, int *out);
+int		has_duplicate(const int *data, int size);
+int		parse_args(t_stack *a, char **args, int count);
+
+#endif
