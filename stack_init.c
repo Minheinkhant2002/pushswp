@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 21:25:49 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/04 14:19:38 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/04 19:08:10 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	reset_ops(long *ops)
 	int	i;
 
 	i = 0;
-	while (i < op_count)
+	while (i < OP_COUNT)
 	{
 		ops[i] = 0;
 		i++;
@@ -44,7 +44,7 @@ int	init_stacks(t_stack *a, t_stack *b, int n, long *ops)
 	return (1);
 }
 
-static int	count_smaller(const int *data, int size, int value)
+int	count_smaller(const int *data, int size, int value)
 {
 	int	i;
 	int	count;

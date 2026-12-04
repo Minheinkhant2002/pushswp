@@ -30,7 +30,7 @@ typedef enum e_op
 	op_rra,
 	op_rrb,
 	op_rrr,
-	op_count
+	OP_COUNT
 }	t_op;
 
 typedef struct s_stack
@@ -61,6 +61,7 @@ int		has_duplicate(const int *data, int size);
 int		parse_args(t_stack *a, char **args, int count);
 
 int		init_stacks(t_stack *a, t_stack *b, int n, long *ops);
+int		count_smaller(const int *data, int size, int value);
 int		assign_ranks(t_stack *a);
 
 #endif
