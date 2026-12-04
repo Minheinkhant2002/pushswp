@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:07:19 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 20:52:03 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:08:51 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	ra(t_stack *a)
 void	rb(t_stack *b)
 {
 	rotate(b);
-	print_op(a, op_rb, "rb\n", 3);
+	print_op(b, op_rb, "rb\n", 3);
 }
 
 void	rr(t_stack *a, t_stack *b)

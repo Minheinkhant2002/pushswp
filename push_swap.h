@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:14:02 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 20:56:27 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:28:51 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,21 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <limit.h>
+# include <limits.h>
 
 typedef enum e_op
 {
-	op_sa,	op_sb,	op_ss,
-	op_pa,	op_pb,
-	op_ra,	op_rb,	op_rr,
-	op_rra,	op_rrb,	op_rrr,
+	op_sa,
+	op_sb,
+	op_ss,
+	op_pa,
+	op_pb,
+	op_ra,
+	op_rb,
+	op_rr,
+	op_rra,
+	op_rrb,
+	op_rrr,
 	op_count
 }	t_op;
 
@@ -52,5 +59,8 @@ void	print_op(t_stack *s, t_op op, const char *name, int len);
 int		is_valid_int(const char *s, int *out);
 int		has_duplicate(const int *data, int size);
 int		parse_args(t_stack *a, char **args, int count);
+
+int		init_stacks(t_stack *a, t_stack *b, int n, long *ops);
+int		assign_ranks(t_stack *a);
 
 #endif

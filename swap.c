@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:47:20 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 20:50:19 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:30:08 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	swap(t_stack *s)
 		return ;
 	tmp = s->data[0];
 	s->data[0] = s->data[1];
-	s->data[0] = tmp;
+	s->data[1] = tmp;
 }
 
 void	sa(t_stack *a)

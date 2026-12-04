@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:10:41 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 20:53:59 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:14:31 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	rra(t_stack *a)
 void	rrb(t_stack *b)
 {
 	rev_rotate(b);
-	print_op(a, op_rrb, "rrb\n", 4);
+	print_op(b, op_rrb, "rrb\n", 4);
 }
 
 void	rrr(t_stack *a, t_stack *b)

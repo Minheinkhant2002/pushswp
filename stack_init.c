@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 21:25:49 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 22:10:11 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:19:38 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	reset_ops(long *ops)
 	i = 0;
 	while (i < op_count)
 	{
-		op[i] = 0;
+		ops[i] = 0;
 		i++;
 	}
 }
@@ -28,7 +28,7 @@ int	init_stacks(t_stack *a, t_stack *b, int n, long *ops)
 {
 	reset_ops(ops);
 	a->data = malloc(sizeof(int) * n);
-	n->data = malloc(sizeof(int) * n);
+	b->data = malloc(sizeof(int) * n);
 	a->size = 0;
 	b->size = 0;
 	a->ops = ops;
@@ -65,20 +65,21 @@ int	assign_ranks(t_stack *a)
 	int	*rank;
 	int	i;
 
-	ranks = malloc(sizeof(int) * a->size);
-	if (!ranks)
+	rank = malloc(sizeof(int) * a->size);
+	if (!rank)
 		return (0);
 	i = 0;
 	while (i < a->size)
 	{
-		ranks[i] = count_smaller(a->data, a->size, a->data[i]);
+		rank[i] = count_smaller(a->data, a->size, a->data[i]);
 		i++;
 	}
+	i = 0;
 	while (i < a->size)
 	{
-		a->data[i] = ranks[i];
+		a->data[i] = rank[i];
 		i++;
 	}
-	free(ranks);
+	free(rank);
 	return (1);
 }

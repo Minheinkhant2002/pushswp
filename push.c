@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:54:36 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 20:51:42 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:36:27 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,5 +44,5 @@ void	pa(t_stack *a, t_stack *b)
 void	pb(t_stack *a, t_stack *b)
 {
 	push(b, a);
-	print_op(b, op_pb, "pb\n", 3)
+	print_op(b, op_pb, "pb\n", 3);
 }

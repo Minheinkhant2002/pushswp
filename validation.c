@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validation.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:55:39 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 20:54:14 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:33:39 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	is_valid_int(const char *s, int *out)
 	int		i;
 
 	i = 0;
-	sign = -1;
+	sign = 1;
 	if (s[i] == '+' || s[i] == '-')
 	{
 		if (s[i] == '-')

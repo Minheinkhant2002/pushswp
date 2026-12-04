@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:55:42 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/02 20:45:13 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:18:22 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	parse_arg(t_stack *a, char **args, int count)
+int	parse_args(t_stack *a, char **args, int count)
 {
 	int	i;
 
