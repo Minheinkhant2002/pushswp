@@ -3,7 +3,15 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Werror -Wextra
 
-SRCS =
+SRCS = main.c \
+	   parsing.c \
+	   validation.c \
+	   stack_init.c \
+	   ops_utils.c \
+	   push.c \
+	   swap.c \
+	   rotate.c \
+	   reverse_rotate.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -21,6 +29,7 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
 .PHONY: all clean fclean re
