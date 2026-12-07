@@ -18,45 +18,23 @@ static void	free_stacks(t_stack *a, t_stack *b)
 	free(b->data);
 }
 
-int	find_min_index(t_stack *a)
+static int	is_simple_flag(const char *arg)
 {
-	int	i;
-	int	j;
-	int	count;
+	const char	*flag;
+	int			i;
 
+	flag = "--simple";
 	i = 0;
-	while (i < a->size)
-	{
-		j = 0;
-		count = 0;
-		while (j < a->size)
-		{
-			if (a->data[i] < a->data[j])
-				count++;
-			j++;
-		}
-		if (count == a->size - 1)
-			return (i);
+	while (arg[i] && arg[i] == flag[i])
 		i++;
-	}
-	return (-1);
+	return (arg[i] == flag[i]);
 }
 
-void	sort_three(t_stack *a)
-{
-	if (count_smaller(a->data, a->size, a->data[0]) == 2)
-		ra(a);
-	else if (count_smaller(a->data, a->size, a->data[1]) == 2)
-		rra(a);
-	if (a->data[0] > a->data[1])
-		sa(a);
-}
-
-int	is_sorted(t_stack *a, int n)
+static int	is_sorted(t_stack *a)
 {
 	int	i;
 
-	i = n - 1;
+	i = a->size - 1;
 	while (i > 0)
 	{
 		if (a->data[i] < a->data[i - 1])
@@ -66,31 +44,31 @@ int	is_sorted(t_stack *a, int n)
 	return (1);
 }
 
-/* for main returning 1 mean failure */
 int	main(int argc, char **argv)
 {
-	int		n;
 	t_stack	a;
 	t_stack	b;
 	long	ops[OP_COUNT];
 
-	n = argc - 1;
-	if (!init_stacks(&a, &b, n, ops))
+	argv++;
+	argc--;
+	if (argc > 0 && is_simple_flag(argv[0]))
+	{
+		argv++;
+		argc--;
+	}
+	if (argc == 0)
+		return (0);
+	if (!init_stacks(&a, &b, argc, ops))
 		return (1);
-	if (!parse_args(&a, &argv[1], n))
+	if (!parse_args(&a, argv, argc))
 	{
 		write(2, "Error\n", 6);
 		free_stacks(&a, &b);
 		return (1);
 	}
-	if (is_sorted(&a, n))
-	{
-		free_stacks(&a, &b);
-		return (0);
-	}
-	if (a.size <= 2)
-		sa(&a);
-	else if (a.size == 3)
-		sort_three(&a);
+	if (!is_sorted(&a))
+		sort_simple(&a, &b);
 	free_stacks(&a, &b);
+	return (0);
 }
