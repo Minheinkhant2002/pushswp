@@ -64,4 +64,8 @@ int		init_stacks(t_stack *a, t_stack *b, int n, long *ops);
 int		count_smaller(const int *data, int size, int value);
 int		assign_ranks(t_stack *a);
 
+int		find_min_index(t_stack *a);
+void	move_min_to_top(t_stack *a);
+void	sort_simple(t_stack *a, t_stack *b);
+
 #endif

@@ -4,6 +4,8 @@ CC = cc
 CFLAGS = -Wall -Werror -Wextra
 
 SRCS = main.c \
+	   simple.c \
+	   utils.c \
 	   parsing.c \
 	   validation.c \
 	   stack_init.c \
