@@ -33,6 +33,15 @@ typedef enum e_op
 	OP_COUNT
 }	t_op;
 
+typedef enum e_sort_mode
+{
+	SORT_DEFAULT,
+	SORT_SIMPLE,
+	SORT_MEDIUM,
+	SORT_COMPLEX,
+	SORT_ADAPTIVE
+}	t_sort_mode;
+
 typedef struct s_stack
 {
 	int		*data;
@@ -67,5 +76,6 @@ int		assign_ranks(t_stack *a);
 int		find_min_index(t_stack *a);
 void	move_min_to_top(t_stack *a);
 void	sort_simple(t_stack *a, t_stack *b);
+void	sort_medium(t_stack *a, t_stack *b);
 
 #endif

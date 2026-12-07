@@ -5,6 +5,7 @@ CFLAGS = -Wall -Werror -Wextra
 
 SRCS = main.c \
 	   simple.c \
+	   medium_sort.c \
 	   utils.c \
 	   parsing.c \
 	   validation.c \
