@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:29:35 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/05 13:22:32 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/07 13:37:58 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,20 +25,21 @@ int	find_min_index(t_stack *a)
 	int	count;
 
 	i = 0;
-	count = 0;
 	while (i < a->size)
 	{
 		j = 0;
+		count = 0;
 		while (j < a->size)
 		{
-			if (a->data[i] < a->data[i + j])
+			if (a->data[i] < a->data[j])
 				count++;
 			j++;
 		}
-		if (j == a->size - 1)
+		if (count == a->size - 1)
 			return (i);
 		i++;
 	}
+	return (-1);
 }
 
 void	sort_three(t_stack *a)
