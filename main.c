@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:29:35 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/07 21:32:19 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/08 18:59:35 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,12 @@ static int	is_sorted(t_stack *a)
 	return (1);
 }
 
-static int	sort_stack(t_stack *a, t_stack *b, t_sort_mode mode)
+int	sort_stack(t_stack *a, t_stack *b, t_sort_mode mode)
 {
 	if (is_sorted(a))
 		return (1);
+	if (mode == SORT_ADAPTIVE)
+		mode = select_adaptive_mode(a);
 	if (mode == SORT_MEDIUM)
 	{
 		if (!assign_ranks(a))

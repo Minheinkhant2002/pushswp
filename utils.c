@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:51:32 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/07 13:51:33 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/08 19:09:28 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,43 @@ void	move_min_to_top(t_stack *a)
 		ra(a);
 		min_index--;
 	}
+}
+
+double	compute_disorder(const t_stack *a)
+{
+	int	total_pair;
+	int	mistake;
+	int	i;
+	int	j;
+
+	total_pair = 0;
+	mistake = 0;
+	i = 0;
+	while (i < a->size)
+	{
+		j = i + 1;
+		while (j < a->size)
+		{
+			if (a->data[i] > a->data[j])
+				mistake++;
+			j++;
+			total_pair++;
+		}
+		i++;
+	}
+	if (total_pair == 0)
+		return (0.0);
+	return ((double)mistake / total_pair);
+}
+
+t_sort_mode	select_adaptive_mode(const t_stack *a)
+{
+	double	disorder;
+
+	disorder = compute_disorder(a);
+	if (disorder < 0.2)
+		return (SORT_SIMPLE);
+	if (disorder < 0.5)
+		return (SORT_MEDIUM);
+	return (SORT_COMPLEX);
 }
