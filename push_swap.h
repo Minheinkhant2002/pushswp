@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:14:02 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/04 13:28:51 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/08 18:59:56 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,33 +49,36 @@ typedef struct s_stack
 	long	*ops;
 }	t_stack;
 
-void	sa(t_stack *a);
-void	sb(t_stack *b);
-void	ss(t_stack *a, t_stack *b);
+void		sa(t_stack *a);
+void		sb(t_stack *b);
+void		ss(t_stack *a, t_stack *b);
 
-void	pa(t_stack *a, t_stack *b);
-void	pb(t_stack *a, t_stack *b);
+void		pa(t_stack *a, t_stack *b);
+void		pb(t_stack *a, t_stack *b);
 
-void	ra(t_stack *a);
-void	rb(t_stack *b);
-void	rr(t_stack *a, t_stack *b);
+void		ra(t_stack *a);
+void		rb(t_stack *b);
+void		rr(t_stack *a, t_stack *b);
 
-void	rra(t_stack *a);
-void	rrb(t_stack *b);
-void	rrr(t_stack *a, t_stack *b);
+void		rra(t_stack *a);
+void		rrb(t_stack *b);
+void		rrr(t_stack *a, t_stack *b);
 
-void	print_op(t_stack *s, t_op op, const char *name, int len);
-int		is_valid_int(const char *s, int *out);
-int		has_duplicate(const int *data, int size);
-int		parse_args(t_stack *a, char **args, int count);
+void		print_op(t_stack *s, t_op op, const char *name, int len);
+int			is_valid_int(const char *s, int *out);
+int			has_duplicate(const int *data, int size);
+int			parse_args(t_stack *a, char **args, int count);
 
-int		init_stacks(t_stack *a, t_stack *b, int n, long *ops);
-int		count_smaller(const int *data, int size, int value);
-int		assign_ranks(t_stack *a);
+int			init_stacks(t_stack *a, t_stack *b, int n, long *ops);
+int			count_smaller(const int *data, int size, int value);
+int			assign_ranks(t_stack *a);
 
-int		find_min_index(t_stack *a);
-void	move_min_to_top(t_stack *a);
-void	sort_simple(t_stack *a, t_stack *b);
-void	sort_medium(t_stack *a, t_stack *b);
+int			find_min_index(t_stack *a);
+void		move_min_to_top(t_stack *a);
+double		compute_disorder(const t_stack *a);
+t_sort_mode	select_adaptive_mode(const t_stack *a);
+void		sort_simple(t_stack *a, t_stack *b);
+void		sort_medium(t_stack *a, t_stack *b);
+int			sort_stack(t_stack *a, t_stack *b, t_sort_mode mode);
 
 #endif
