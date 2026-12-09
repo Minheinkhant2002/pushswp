@@ -52,7 +52,7 @@ static int	sort_and_report(t_stack *a, t_stack *b, const t_options *options)
 		disorder = compute_disorder(a);
 	if (mode == SORT_ADAPTIVE)
 		mode = select_adaptive_mode(disorder);
-	if (mode == SORT_COMPLEX)
+	if (a->size <= 3 || mode == SORT_COMPLEX)
 		mode = SORT_SIMPLE;
 	if (!sorted && !sort_stack(a, b, mode))
 		return (0);

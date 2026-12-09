@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:51:32 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/08 19:09:28 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:42:38 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,15 @@ void	move_min_to_top(t_stack *a)
 	int	min_index;
 
 	min_index = find_min_index(a);
+	if (min_index > a->size / 2)
+	{
+		while (a->size - min_index > 0)
+		{
+			rra(a);
+			min_index++;
+		}
+		return ;
+	}
 	while (min_index > 0)
 	{
 		ra(a);
