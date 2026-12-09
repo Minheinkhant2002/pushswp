@@ -4,6 +4,8 @@ CC = cc
 CFLAGS = -Wall -Werror -Wextra
 
 SRCS = main.c \
+	   options.c \
+	   bench.c \
 	   simple.c \
 	   medium_sort.c \
 	   utils.c \

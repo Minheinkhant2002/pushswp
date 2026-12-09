@@ -6,34 +6,11 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:29:35 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/08 18:59:35 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/09 12:06:06 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	matches_flag(const char *arg, const char *flag)
-{
-	int	i;
-
-	i = 0;
-	while (arg[i] && arg[i] == flag[i])
-		i++;
-	return (arg[i] == flag[i]);
-}
-
-static t_sort_mode	parse_mode(const char *arg)
-{
-	if (matches_flag(arg, "--simple"))
-		return (SORT_SIMPLE);
-	if (matches_flag(arg, "--medium"))
-		return (SORT_MEDIUM);
-	if (matches_flag(arg, "--complex"))
-		return (SORT_COMPLEX);
-	if (matches_flag(arg, "--adaptive"))
-		return (SORT_ADAPTIVE);
-	return (SORT_DEFAULT);
-}
 
 static int	is_sorted(t_stack *a)
 {
@@ -49,12 +26,8 @@ static int	is_sorted(t_stack *a)
 	return (1);
 }
 
-int	sort_stack(t_stack *a, t_stack *b, t_sort_mode mode)
+static int	sort_stack(t_stack *a, t_stack *b, t_sort_mode mode)
 {
-	if (is_sorted(a))
-		return (1);
-	if (mode == SORT_ADAPTIVE)
-		mode = select_adaptive_mode(a);
 	if (mode == SORT_MEDIUM)
 	{
 		if (!assign_ranks(a))
@@ -66,27 +39,47 @@ int	sort_stack(t_stack *a, t_stack *b, t_sort_mode mode)
 	return (1);
 }
 
+static int	sort_and_report(t_stack *a, t_stack *b, const t_options *options)
+{
+	double		disorder;
+	t_sort_mode	mode;
+	int			sorted;
+
+	sorted = is_sorted(a);
+	disorder = 0.0;
+	mode = options->mode;
+	if (!sorted && (options->bench_enabled || mode == SORT_ADAPTIVE))
+		disorder = compute_disorder(a);
+	if (mode == SORT_ADAPTIVE)
+		mode = select_adaptive_mode(disorder);
+	if (mode == SORT_COMPLEX)
+		mode = SORT_SIMPLE;
+	if (!sorted && !sort_stack(a, b, mode))
+		return (0);
+	if (options->bench_enabled)
+		print_bench(a->ops, disorder, options->mode, mode);
+	return (1);
+}
+
 int	main(int argc, char **argv)
 {
-	t_stack			a;
-	t_stack			b;
-	long			ops[OP_COUNT];
-	t_sort_mode		mode;
-	int				success;
+	t_stack		a;
+	t_stack		b;
+	long		ops[OP_COUNT];
+	t_options	options;
+	int			success;
 
-	if (argc < 2)
-		return (0);
-	mode = parse_mode(argv[1]);
-	if (mode != SORT_DEFAULT)
+	if (!parse_options(argc, argv, &options))
 	{
-		argv++;
-		argc--;
-	}
-	if (argc == 1)
-		return (0);
-	if (!init_stacks(&a, &b, argc - 1, ops))
+		write(2, "Error\n", 6);
 		return (1);
-	success = parse_args(&a, argv + 1, argc - 1) && sort_stack(&a, &b, mode);
+	}
+	if (argc == options.first_number)
+		return (0);
+	if (!init_stacks(&a, &b, argc - options.first_number, ops))
+		return (1);
+	success = parse_args(&a, argv + options.first_number,
+			argc - options.first_number) && sort_and_report(&a, &b, &options);
 	if (!success)
 		write(2, "Error\n", 6);
 	free(a.data);

@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:14:02 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/08 18:59:56 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/09 11:25:42 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,13 @@ typedef enum e_sort_mode
 	SORT_ADAPTIVE
 }	t_sort_mode;
 
+typedef struct s_options
+{
+	t_sort_mode	mode;
+	int			bench_enabled;
+	int			first_number;
+}	t_options;
+
 typedef struct s_stack
 {
 	int		*data;
@@ -68,6 +75,7 @@ void		print_op(t_stack *s, t_op op, const char *name, int len);
 int			is_valid_int(const char *s, int *out);
 int			has_duplicate(const int *data, int size);
 int			parse_args(t_stack *a, char **args, int count);
+int			parse_options(int argc, char **argv, t_options *options);
 
 int			init_stacks(t_stack *a, t_stack *b, int n, long *ops);
 int			count_smaller(const int *data, int size, int value);
@@ -76,9 +84,10 @@ int			assign_ranks(t_stack *a);
 int			find_min_index(t_stack *a);
 void		move_min_to_top(t_stack *a);
 double		compute_disorder(const t_stack *a);
-t_sort_mode	select_adaptive_mode(const t_stack *a);
+t_sort_mode	select_adaptive_mode(double disorder);
 void		sort_simple(t_stack *a, t_stack *b);
 void		sort_medium(t_stack *a, t_stack *b);
-int			sort_stack(t_stack *a, t_stack *b, t_sort_mode mode);
+void		print_bench(const long *ops, double disorder, t_sort_mode requested,
+				t_sort_mode mode);
 
 #endif
