@@ -50,10 +50,10 @@ void	move_min_to_top(t_stack *a)
 
 double	compute_disorder(const t_stack *a)
 {
-	int	total_pair;
-	int	mistake;
-	int	i;
-	int	j;
+	long long	total_pair;
+	long long	mistake;
+	int			i;
+	int			j;
 
 	total_pair = 0;
 	mistake = 0;
@@ -75,11 +75,8 @@ double	compute_disorder(const t_stack *a)
 	return ((double)mistake / total_pair);
 }
 
-t_sort_mode	select_adaptive_mode(const t_stack *a)
+t_sort_mode	select_adaptive_mode(double disorder)
 {
-	double	disorder;
-
-	disorder = compute_disorder(a);
 	if (disorder < 0.2)
 		return (SORT_SIMPLE);
 	if (disorder < 0.5)
