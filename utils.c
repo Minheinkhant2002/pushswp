@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:51:32 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/10 15:24:47 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/10 18:21:10 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,19 @@
 int	find_min_index(t_stack *a)
 {
 	int	i;
-	int	j;
-	int	count;
+	int	min_index;
 
-	i = 0;
+	if (!a || a->size == 0)
+		return (-1);
+	i = 1;
+	min_index = 0;
 	while (i < a->size)
 	{
-		j = 0;
-		count = 0;
-		while (j < a->size)
-		{
-			if (a->data[i] < a->data[j])
-				count++;
-			j++;
-		}
-		if (count == a->size - 1)
-			return (i);
+		if (a->data[i] < a->data[min_index])
+			min_index = i;
 		i++;
 	}
-	return (-1);
+	return (min_index);
 }
 
 void	move_min_to_top(t_stack *a)
