@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:14:02 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/09 11:25:42 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:24:08 by mikhant          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ double		compute_disorder(const t_stack *a);
 t_sort_mode	select_adaptive_mode(double disorder);
 void		sort_simple(t_stack *a, t_stack *b);
 void		sort_medium(t_stack *a, t_stack *b);
+void		sort_complex(t_stack *a, t_stack *b);
 void		print_bench(const long *ops, double disorder, t_sort_mode requested,
 				t_sort_mode mode);
 
