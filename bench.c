@@ -46,12 +46,15 @@ static void	print_disorder(double disorder)
 	print_text("%\n");
 }
 
-static void	print_counts(const long *ops)
+static void	print_counts(const long *ops, long total)
 {
 	static const char *const	names[OP_COUNT] = {"sa", "sb", "ss", "pa",
 		"pb", "ra", "rb", "rr", "rra", "rrb", "rrr"};
 	int							i;
 
+	print_text("[bench] total_ops: ");
+	print_number(total);
+	print_text("\n");
 	i = 0;
 	while (i < OP_COUNT)
 	{
@@ -80,18 +83,19 @@ void	print_bench(const long *ops, double disorder, t_sort_mode requested,
 		print_text("Adaptive");
 	else if (mode == SORT_MEDIUM)
 		print_text("Medium");
+	else if (mode == SORT_COMPLEX)
+		print_text("Complex");
 	else
 		print_text("Simple");
 	if (mode == SORT_MEDIUM)
 		print_text(" / O(n√n)\n");
+	else if (mode == SORT_COMPLEX)
+		print_text(" / O(n log n)\n");
 	else
 		print_text(" / O(n^2)\n");
 	total = 0;
 	i = 0;
 	while (i < OP_COUNT)
 		total += ops[i++];
-	print_text("[bench] total_ops: ");
-	print_number(total);
-	print_text("\n");
-	print_counts(ops);
+	print_counts(ops, total);
 }

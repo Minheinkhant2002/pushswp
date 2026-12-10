@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex_sort.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:06:09 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/10 15:23:44 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/10 18:10:43 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,9 @@ void	sort_complex(t_stack *a, t_stack *b)
 	int	i;
 	int	size;
 
-	if (!assign_rank(a))
-		return ;
 	size = a->size;
 	bits = max_bits(size);
-	bits = 0;
+	bit = 0;
 	while (bit < bits)
 	{
 		i = 0;
