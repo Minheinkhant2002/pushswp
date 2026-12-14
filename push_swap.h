@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:14:02 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/10 15:24:08 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:05:12 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,7 @@ int			parse_options(int argc, char **argv, t_options *options);
 int			init_stacks(t_stack *a, t_stack *b, int n, long *ops);
 int			count_smaller(const int *data, int size, int value);
 int			assign_ranks(t_stack *a);
+int			handle_small_stack(t_stack *a, t_stack *b);
 
 int			find_min_index(t_stack *a);
 void		move_min_to_top(t_stack *a);

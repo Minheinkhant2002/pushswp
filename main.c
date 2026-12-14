@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:29:35 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/10 18:09:28 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:58:03 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,6 @@ static int	sort_and_report(t_stack *a, t_stack *b, const t_options *options)
 		disorder = compute_disorder(a);
 	if (mode == SORT_ADAPTIVE)
 		mode = select_adaptive_mode(disorder);
-	if (a->size <= 3)
-		mode = SORT_SIMPLE;
 	if (!sorted && !sort_stack(a, b, mode))
 		return (0);
 	if (options->bench_enabled)
