@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mikhant <mikhant@student.42.fr>            +#+  +:+       +#+        */
+/*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:42:00 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/07 15:29:46 by mikhant          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:04:37 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,8 @@ void	sort_medium(t_stack *a, t_stack *b)
 	int	k;
 	int	size;
 
+	if (handle_small_stack(a, b))
+		return ;
 	k = 0;
 	while ((k + 1) * (k + 1) <= a->size)
 		k++;

@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:51:32 by waihein           #+#    #+#             */
-/*   Updated: 2026/12/10 18:21:10 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:05:23 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,4 +85,14 @@ t_sort_mode	select_adaptive_mode(double disorder)
 	if (disorder < 0.5)
 		return (SORT_MEDIUM);
 	return (SORT_COMPLEX);
+}
+
+int	handle_small_stack(t_stack *a, t_stack *b)
+{
+	if (a->size <= 5)
+	{
+		sort_simple(a, b);
+		return (1);
+	}
+	return (0);
 }

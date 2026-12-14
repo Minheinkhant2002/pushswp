@@ -6,7 +6,7 @@
 /*   By: waihein <waihein@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:06:09 by mikhant           #+#    #+#             */
-/*   Updated: 2026/12/10 18:10:43 by waihein          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:04:47 by waihein          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void	sort_complex(t_stack *a, t_stack *b)
 	int	i;
 	int	size;
 
+	if (handle_small_stack(a, b))
+		return ;
 	size = a->size;
 	bits = max_bits(size);
 	bit = 0;
