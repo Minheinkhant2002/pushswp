@@ -72,20 +72,20 @@ void		rrb(t_stack *b);
 void		rrr(t_stack *a, t_stack *b);
 
 void		print_op(t_stack *s, t_op op, const char *name, int len);
-int			is_valid_int(const char *s, int *out);
+int			is_valid_int(const char *s, const char *end, int *out);
 int			has_duplicate(const int *data, int size);
-int			parse_args(t_stack *a, char **args, int count);
+int			count_numbers(char **args);
+int			parse_args(t_stack *a, char **args);
 int			parse_options(int argc, char **argv, t_options *options);
 
 int			init_stacks(t_stack *a, t_stack *b, int n, long *ops);
 int			count_smaller(const int *data, int size, int value);
 int			assign_ranks(t_stack *a);
-int			handle_small_stack(t_stack *a, t_stack *b);
 
 int			find_min_index(t_stack *a);
 void		move_min_to_top(t_stack *a);
 double		compute_disorder(const t_stack *a);
-t_sort_mode	select_adaptive_mode(double disorder);
+t_sort_mode	select_adaptive_mode(double disorder, int size);
 void		sort_simple(t_stack *a, t_stack *b);
 void		sort_medium(t_stack *a, t_stack *b);
 void		sort_complex(t_stack *a, t_stack *b);

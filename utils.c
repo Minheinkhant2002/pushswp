@@ -78,21 +78,11 @@ double	compute_disorder(const t_stack *a)
 	return ((double)mistake / total_pair);
 }
 
-t_sort_mode	select_adaptive_mode(double disorder)
+t_sort_mode	select_adaptive_mode(double disorder, int size)
 {
-	if (disorder < 0.2)
+	if (size <= 5 || disorder < 0.2)
 		return (SORT_SIMPLE);
 	if (disorder < 0.5)
 		return (SORT_MEDIUM);
 	return (SORT_COMPLEX);
-}
-
-int	handle_small_stack(t_stack *a, t_stack *b)
-{
-	if (a->size <= 5)
-	{
-		sort_simple(a, b);
-		return (1);
-	}
-	return (0);
 }

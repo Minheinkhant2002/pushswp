@@ -12,17 +12,58 @@
 
 #include "push_swap.h"
 
-int	parse_args(t_stack *a, char **args, int count)
+static const char	*skip_spaces(const char *s)
 {
-	int	i;
+	while (*s == ' ' || (*s >= '\t' && *s <= '\r'))
+		s++;
+	return (s);
+}
 
-	i = 0;
-	while (i < count)
+static const char	*token_end(const char *s)
+{
+	while (*s && *s != ' ' && (*s < '\t' || *s > '\r'))
+		s++;
+	return (s);
+}
+
+int	count_numbers(char **args)
+{
+	const char	*start;
+	int			count;
+
+	count = 0;
+	while (*args)
 	{
-		if (!is_valid_int(args[i], &a->data[i]))
+		start = skip_spaces(*args++);
+		if (!*start)
 			return (0);
-		i++;
+		while (*start)
+		{
+			if (count == INT_MAX)
+				return (0);
+			count++;
+			start = skip_spaces(token_end(start));
+		}
 	}
-	a->size = count;
-	return (!has_duplicate(a->data, count));
+	return (count);
+}
+
+int	parse_args(t_stack *a, char **args)
+{
+	const char	*start;
+	const char	*end;
+
+	while (*args)
+	{
+		start = skip_spaces(*args++);
+		while (*start)
+		{
+			end = token_end(start);
+			if (!is_valid_int(start, end, &a->data[a->size]))
+				return (0);
+			a->size++;
+			start = skip_spaces(end);
+		}
+	}
+	return (!has_duplicate(a->data, a->size));
 }

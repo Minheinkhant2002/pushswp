@@ -87,8 +87,6 @@ void	sort_medium(t_stack *a, t_stack *b)
 	int	k;
 	int	size;
 
-	if (handle_small_stack(a, b))
-		return ;
 	k = 0;
 	while ((k + 1) * (k + 1) <= a->size)
 		k++;

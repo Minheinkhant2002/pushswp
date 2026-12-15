@@ -1,4 +1,4 @@
-*This project was created as part of the 42 curriculum by mikhant and waihein.*
+*This project has been created as part of the 42 curriculum by mikhant, waihein.*
 
 # Push_swap
 
@@ -20,9 +20,9 @@ It also includes an adaptive sorting mode that selects an algorithm based on the
 
 ### Requirements
 
-- GCC or another C compiler
+- CC
 - Make
-- Linux or macOS terminal
+- Linux
 
 ### Compilation
 
@@ -51,17 +51,11 @@ Run the program with a list of integers:
 
 The program prints the operations required to sort Stack A.
 
-You can also provide numbers as a single quoted argument:
-
-```bash
-./push_swap "4 67 3 87 23"
-```
-
 ### Sorting Options
 
 The program supports different sorting strategies:
 
-| Option | Algorithm | Complexity |
+| Option | Algorithm | Push_swap move bound |
 |---|---|---|
 | `--simple` | Selection-based Sort | O(n²) |
 | `--medium` | Chunk-based Sort | O(n√n) |
@@ -73,10 +67,10 @@ Without specifying an algorithm, the program uses adaptive mode by default.
 Examples:
 
 ```bash
-./push_swap --simple 5 2 8 1 3
-./push_swap --medium 5 2 8 1 3
-./push_swap --complex 5 2 8 1 3
-./push_swap --adaptive 5 2 8 1 3
+./push_swap --simple 5 2 8 1 3 4
+./push_swap --medium 5 2 8 1 3 4
+./push_swap --complex 5 2 8 1 3 4
+./push_swap --adaptive 5 2 8 1 3 4
 ```
 
 ### Benchmark Mode
@@ -84,7 +78,7 @@ Examples:
 Use `--bench` to display performance information.
 
 ```bash
-./push_swap --bench 5 2 8 1 3
+./push_swap --bench 5 2 8 1 3 4
 ```
 
 The benchmark reports:
@@ -97,7 +91,7 @@ The benchmark reports:
 You can combine benchmarking with a sorting strategy:
 
 ```bash
-./push_swap --bench --complex 5 2 8 1 3
+./push_swap --bench --complex 5 2 8 1 3 4
 ```
 
 Benchmark information is printed to standard error, while sorting operations are printed to standard output.
@@ -155,13 +149,15 @@ ARG=$(shuf -i 0-100 -n 10 | tr '\n' ' ')
 
 ## Algorithm Overview
 
+Here, `n` is the number of integers, and each printed Push_swap instruction counts as one move.
+
 ### 1. Simple Sort
 
 A selection-based approach that repeatedly finds the smallest element in Stack A, moves it to the top, and pushes it onto Stack B.
 
 Once Stack A contains three or fewer elements, it sorts the remaining elements and pushes everything back from Stack B to Stack A.
 
-This approach is suitable for small datasets.
+The algorithm needs no rank preprocessing, which makes it a straightforward choice for small or lightly disordered inputs. Each extraction takes at most half of the remaining stack size in rotations and one `pb` move. Returning the extracted values takes at most `n` additional `pa` moves, so the total is **O(n²) moves**.
 
 ### 2. Medium Sort
 
@@ -171,7 +167,12 @@ It pushes elements from Stack A to Stack B according to their rank. Smaller-rank
 
 After Stack A is empty, the algorithm repeatedly brings the largest remaining rank in Stack B to the top and pushes it back to Stack A.
 
-This reduces unnecessary rotations compared with the simple approach for medium-sized datasets.
+The moving window gives Stack A several eligible ranks per scan, and choosing the shorter rotation direction in Stack B keeps retrieval costs down. Let `w = n / floor(√n)` rounded down be the window size used in the code, so `w` grows as `√n`.
+
+- **Moving to Stack B.** After `p` pushes, the cutoff is `p + w`. At least `min(w + 1, n - p)` eligible ranks remain at the start of a scan, and the cutoff can only rise during that scan. A scan costs at most `O(n)` moves, and there are `O(n/w)` scans, for **O(n²/w) moves**.
+- **Returning to Stack A.** Each value enters at one end of Stack B. Imagine restoring the original boundary between the two ends after each removal. From that boundary, a rank is at most one rotation plus the number of later pushes still ahead of it on the same end. Each such later push has a smaller rank, since larger ranks have already been removed. If rank `r` was pushed at zero-based step `t`, every earlier rank was at most `t + w`, so at most `t + w - r` earlier pushes can have larger ranks. Summing this bound gives `nw`, since the push steps and ranks are both permutations of `0` through `n - 1`. The actual code can use the shorter route from the previous removal position. Its rotation count is bounded by the cost of going back to the boundary and then to the next target, for **O(nw) moves** in this phase.
+
+With `w` proportional to `√n`, the two phases use **O(n√n) moves** in total.
 
 ### 3. Complex Sort
 
@@ -186,21 +187,32 @@ It then examines the binary representation of each rank, one bit at a time:
 - After processing all elements for that bit, everything in Stack B is pushed back to Stack A.
 - The process repeats for the next bit.
 
-After processing all required bits, the stack is sorted.
+After processing all required bits, the stack is sorted. Ranks `0` through `n - 1` use `O(log n)` bits. Each bit pass visits all `n` elements and uses at most `n` extra `pa` moves, for **O(n log n) moves**. The fixed sequence of bit passes keeps this bound even for heavily disordered inputs.
 
 ### 4. Adaptive Sort
 
-Adaptive mode calculates the initial disorder of Stack A by comparing pairs of elements.
+Adaptive mode uses simple sort for stacks of up to five integers to keep move counts low. It calculates the initial disorder of Stack A by comparing pairs of elements.
 
-Based on the calculated disorder, it automatically selects a sorting strategy:
+For larger stacks, it selects a strategy based on the calculated disorder:
 
 | Disorder | Selected Algorithm |
 |---|---|
-| Below 20% | Simple |
-| 20% to below 50% | Medium |
-| 50% or higher | Complex |
+| Below 20% | Simple sort avoids rank preprocessing and uses direct extraction. |
+| 20% to below 50% | Chunk sort uses the rank window to move several eligible values per scan. |
+| 50% or higher | Radix sort limits the work to a fixed number of bit passes for the input size. |
 
-This allows the program to choose a strategy based on the input rather than always using the same algorithm.
+The subject sets the 20% and 50% cutoffs. The program uses them to switch from the simple baseline to strategies with stronger move bounds as disorder increases. Measuring disorder compares every pair in `O(n²)` C time and emits zero moves, so the adaptive move bound is the bound of the strategy it selects.
+
+### Space and C runtime
+
+The two stack arrays and the temporary rank array use **O(n) space** in total. The operation counters and disorder calculation use constant extra space. Rank assignment and duplicate checking use up to `O(n²)` C time. Pushes and rotations can also shift `O(n)` array elements per move, so a printed move can take more than constant time in this implementation.
+
+## Contributions
+
+- **waihein** implemented simple sort and the adaptive strategy.
+- **mikhant** implemented medium sort and complex sort.
+
+We worked together to integrate the sorting strategies into `push_swap` and complete the rest of the project.
 
 ## Error Handling
 
@@ -219,15 +231,11 @@ Invalid input displays `Error`.
 
 ## Resources
 
-- [42 School](https://42.fr/)
-- [Push_swap subject](https://cdn.intra.42.fr/pdf/pdf/000/000/000/0000000000000000000000000000000000000000000000000000000000000000/push_swap_subject.pdf)
+- 42, *Push_swap* subject, version 1.2
 - [Binary Radix Sort](https://en.wikipedia.org/wiki/Radix_sort)
+- [YouTube](https://www.youtube.com/) videos on sorting algorithms
 - [Big O Notation](https://www.geeksforgeeks.org/analysis-of-algorithms-set-1-asymptotic-analysis/)
 
-## AI Usage
+### AI Usage
 
-AI tools were used as learning and development assistance during this project.
-
-They helped with understanding algorithmic concepts, exploring sorting strategies, debugging, reviewing implementation logic, and preparing documentation.
-
-The implementation was developed and tested as part of the learning process at 42.
+We used AI to explore sorting strategies and their operation counts, review the sorting logic and error handling, and improve the README’s usage examples and submission documentation.

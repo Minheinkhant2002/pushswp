@@ -29,8 +29,6 @@ void	sort_complex(t_stack *a, t_stack *b)
 	int	i;
 	int	size;
 
-	if (handle_small_stack(a, b))
-		return ;
 	size = a->size;
 	bits = max_bits(size);
 	bit = 0;

@@ -54,10 +54,10 @@ static int	sort_and_report(t_stack *a, t_stack *b, const t_options *options)
 	sorted = is_sorted(a);
 	disorder = 0.0;
 	mode = options->mode;
-	if (!sorted && (options->bench_enabled || mode == SORT_ADAPTIVE))
+	if (!sorted)
 		disorder = compute_disorder(a);
 	if (mode == SORT_ADAPTIVE)
-		mode = select_adaptive_mode(disorder);
+		mode = select_adaptive_mode(disorder, a->size);
 	if (!sorted && !sort_stack(a, b, mode))
 		return (0);
 	if (options->bench_enabled)
@@ -65,13 +65,26 @@ static int	sort_and_report(t_stack *a, t_stack *b, const t_options *options)
 	return (1);
 }
 
-int	main(int argc, char **argv)
+static int	run_sort(char **args, const t_options *options)
 {
 	t_stack		a;
 	t_stack		b;
 	long		ops[OP_COUNT];
-	t_options	options;
+	int			count;
 	int			success;
+
+	count = count_numbers(args);
+	if (!count || !init_stacks(&a, &b, count, ops))
+		return (0);
+	success = parse_args(&a, args) && sort_and_report(&a, &b, options);
+	free(a.data);
+	free(b.data);
+	return (success);
+}
+
+int	main(int argc, char **argv)
+{
+	t_options	options;
 
 	if (!parse_options(argc, argv, &options))
 	{
@@ -80,13 +93,10 @@ int	main(int argc, char **argv)
 	}
 	if (argc == options.first_number)
 		return (0);
-	if (!init_stacks(&a, &b, argc - options.first_number, ops))
-		return (1);
-	success = parse_args(&a, argv + options.first_number,
-			argc - options.first_number) && sort_and_report(&a, &b, &options);
-	if (!success)
+	if (!run_sort(argv + options.first_number, &options))
+	{
 		write(2, "Error\n", 6);
-	free(a.data);
-	free(b.data);
-	return (!success);
+		return (1);
+	}
+	return (0);
 }

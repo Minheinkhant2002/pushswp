@@ -12,30 +12,28 @@
 
 #include "push_swap.h"
 
-int	is_valid_int(const char *s, int *out)
+int	is_valid_int(const char *s, const char *end, int *out)
 {
 	long	n;
 	int		sign;
-	int		i;
 
-	i = 0;
 	sign = 1;
-	if (s[i] == '+' || s[i] == '-')
+	if (s != end && (*s == '+' || *s == '-'))
 	{
-		if (s[i] == '-')
+		if (*s == '-')
 			sign = -1;
-		i++;
+		s++;
 	}
-	if (!s[i])
+	if (s == end)
 		return (0);
 	n = 0;
-	while (s[i] >= '0' && s[i] <= '9')
+	while (s != end && *s >= '0' && *s <= '9')
 	{
-		n = n * 10 + (s[i++] - '0');
+		n = n * 10 + (*s++ - '0');
 		if (n * sign > INT_MAX || n * sign < INT_MIN)
 			return (0);
 	}
-	if (s[i])
+	if (s != end)
 		return (0);
 	*out = (int)(n * sign);
 	return (1);
