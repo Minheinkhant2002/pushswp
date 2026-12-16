@@ -116,8 +116,6 @@ The program implements the following operations:
 
 ### Testing
 
-The repository includes `checker_linux` for validating the generated operations.
-
 Example:
 
 ```bash
