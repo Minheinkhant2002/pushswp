@@ -46,7 +46,6 @@ typedef struct s_options
 {
 	t_sort_mode	mode;
 	int			bench_enabled;
-	int			first_number;
 }	t_options;
 
 typedef struct s_stack

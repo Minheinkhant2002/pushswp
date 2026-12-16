@@ -35,28 +35,43 @@ static t_sort_mode	parse_mode(const char *arg)
 	return (SORT_DEFAULT);
 }
 
-int	parse_options(int argc, char **argv, t_options *options)
+static int	apply_flag(const char *arg, t_options *options)
 {
 	t_sort_mode	mode;
 
+	if (matches_flag(arg, "--bench"))
+	{
+		options->bench_enabled = 1;
+		return (1);
+	}
+	mode = parse_mode(arg);
+	if (mode == SORT_DEFAULT || options->mode != SORT_DEFAULT)
+		return (0);
+	options->mode = mode;
+	return (1);
+}
+
+int	parse_options(int argc, char **argv, t_options *options)
+{
+	int	read_index;
+	int	write_index;
+
 	options->mode = SORT_DEFAULT;
 	options->bench_enabled = 0;
-	options->first_number = 1;
-	while (options->first_number < argc)
+	read_index = 1;
+	write_index = 1;
+	while (read_index < argc)
 	{
-		if (matches_flag(argv[options->first_number], "--bench"))
-			options->bench_enabled = 1;
-		else
+		if (argv[read_index][0] == '-' && argv[read_index][1] == '-')
 		{
-			mode = parse_mode(argv[options->first_number]);
-			if (mode == SORT_DEFAULT)
-				break ;
-			if (options->mode != SORT_DEFAULT)
+			if (!apply_flag(argv[read_index], options))
 				return (0);
-			options->mode = mode;
 		}
-		options->first_number++;
+		else
+			argv[write_index++] = argv[read_index];
+		read_index++;
 	}
+	argv[write_index] = NULL;
 	if (options->mode == SORT_DEFAULT)
 		options->mode = SORT_ADAPTIVE;
 	return (1);

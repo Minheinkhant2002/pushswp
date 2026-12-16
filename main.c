@@ -91,9 +91,9 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	if (argc == options.first_number)
+	if (!argv[1])
 		return (0);
-	if (!run_sort(argv + options.first_number, &options))
+	if (!run_sort(argv + 1, &options))
 	{
 		write(2, "Error\n", 6);
 		return (1);
